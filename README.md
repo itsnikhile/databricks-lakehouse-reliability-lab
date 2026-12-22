@@ -13,6 +13,8 @@ each one.
 
 Static architecture image: `docs/assets/architecture-v3.png`. Source diagram: `docs/assets/architecture.svg`.
 
+![Measured results](docs/assets/results-visual-v2.gif)
+
 ## Status, stated plainly
 
 - Databricks workspace run: notebooks 00 to 04 ran in order on serverless
@@ -20,8 +22,10 @@ Static architecture image: `docs/assets/architecture-v3.png`. Source diagram: `d
   saved in `results/databricks-run-2026-12-21.md`.
 - Local proof engine: built and run separately. Local results are labeled
   as local and kept in `results/results.json`.
-- Not run yet: Genie Agent scoring, dashboard creation, Lakeflow Job deploy,
-  Lakeflow pipeline deploy, governance SQL, and bundle validate or deploy.
+- Dashboard and Genie: AI/BI dashboard published Dec 21, 2026. Genie scored
+  23.5 of 30, evidence in `results/genie-dashboard-2026-12-21.md`.
+- Not run yet: Lakeflow Job deploy, Lakeflow pipeline deploy, governance SQL,
+  and bundle validate or deploy.
 - LinkedIn: no post yet. Posts come after this repo is public and verified.
 
 That separation is intentional. A recruiter should be able to tell what ran
@@ -131,7 +135,7 @@ Synthetic retail order CDC
    revenue differs between silver and gold. The Databricks diff is 0.
 5. **Genie gets an evaluation set, not a demo question.** Thirty business
    questions have expected answers, expected SQL logic, and a scoring rubric.
-   Genie accuracy will be reported only after the Genie evaluation run.
+   Genie scored 23.5 of 30. Two failures came from missing evidence tables.
 6. **Liquid clustering gets a protocol, not a claim.** The notebook records
    query shape, elapsed time, and table detail. Small Free Edition data can
    prove the method. It cannot prove a production speedup.
@@ -255,10 +259,10 @@ Full run order, screenshot list, quota guardrails, and cleanup steps are in
 ## Roadmap after workspace proof
 
 1. Add workspace screenshots to the README with captions tied to exact tables.
-2. Run the 30-question Genie evaluation and publish the real score.
+2. Connect dedupe and accepted update tables to Genie, rescore G22 and G23.
 3. Validate and deploy the bundle, then screenshot the job graph.
 4. Add a Lakeflow Designer comparison for one transform, canvas versus code.
-5. Pin the repo, then write LinkedIn posts from evidence.
+5. Write LinkedIn posts from evidence. Repo is pinned first on the profile.
 
 ## Author
 
