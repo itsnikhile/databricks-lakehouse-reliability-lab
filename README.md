@@ -27,7 +27,10 @@ Static architecture image: `docs/assets/architecture-v3.png`. Source diagram: `d
 - Lakeflow Job: created directly through the Jobs API and run once on
   Dec 21, 2026, all 5 tasks SUCCESS. Evidence in
   `results/job-run-2026-12-21.md`.
-- Not run yet: Lakeflow pipeline deploy, governance SQL, and bundle validate
+- Lakeflow pipeline: created directly through the Pipelines API and run once
+  on Dec 21, 2026, update COMPLETED, outputs in `nikhil_lab.pipeline`.
+  Evidence in `results/pipeline-run-2026-12-21.md`.
+- Not run yet: governance SQL, and bundle validate
   or deploy. Bundle validate timed out on the workspace files API, output in
   `results/bundle-validate-2026-12-21.txt`.
 - LinkedIn: no post yet. Posts come after this repo is public and verified.

@@ -11,7 +11,7 @@ resources:
       serverless: true
       continuous: false
       channel: CURRENT
-      edition: CORE
+      edition: ADVANCED
       libraries:
         - file:
             path: ../pipelines/orders_pipeline.py

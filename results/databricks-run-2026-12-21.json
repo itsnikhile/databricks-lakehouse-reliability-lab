@@ -103,7 +103,6 @@
     ]
   },
   "not_run": [
-    "Lakeflow pipeline deploy",
     "governance SQL",
     "bundle validate and deploy"
   ],
@@ -113,5 +112,12 @@
     "run_id": 225885382070929,
     "result": "SUCCESS",
     "tasks_success": 5
+  },
+  "pipeline_run": {
+    "pipeline_name": "orders-reliability-pipeline-dev",
+    "pipeline_id": "9c898706-b862-4937-9243-55724be7bc36",
+    "update_id": "1e17a63a-6776-4123-9a85-6dfa56071cb3",
+    "result": "COMPLETED",
+    "schema": "nikhil_lab.pipeline"
   }
 }
