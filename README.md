@@ -28,8 +28,6 @@ Static architecture image: `docs/assets/architecture-v3.png`. Source diagram: `d
   and bundle validate or deploy.
 - LinkedIn: no post yet. Posts come after this repo is public and verified.
 
-That separation is intentional. A recruiter should be able to tell what ran
-in Databricks, what ran locally, and what is still roadmap.
 
 ## What the Databricks run measured
 
@@ -121,7 +119,7 @@ Synthetic retail order CDC
   -> Genie evaluation, dashboard views, Lakeflow Job, Declarative Automation Bundle
 ```
 
-## Design decisions a senior reviewer should check
+## Design decisions
 
 1. **Quarantine beats silent drop.** Bad rows are stored with reason codes.
    Dropping them would make row counts look clean while hiding source defects.
@@ -196,7 +194,6 @@ Full run order, screenshot list, quota guardrails, and cleanup steps are in
 |-- databricks.yml
 |-- docs/
 |   |-- assets/architecture.svg
-|   |-- linkedin-proof-map.md
 |   `-- runbook.md
 |-- evals/genie_questions.json
 |-- notebooks/
@@ -258,16 +255,14 @@ Full run order, screenshot list, quota guardrails, and cleanup steps are in
 
 ## Roadmap after workspace proof
 
-1. Add workspace screenshots to the README with captions tied to exact tables.
 2. Connect dedupe and accepted update tables to Genie, rescore G22 and G23.
 3. Validate and deploy the bundle, then screenshot the job graph.
 4. Add a Lakeflow Designer comparison for one transform, canvas versus code.
-5. Write LinkedIn posts from evidence. Repo is pinned first on the profile.
 
 ## Author
 
-Nikhil E, Senior AI and Data Engineer, Databricks Certified Data Engineer
-Professional.
+Nikhil E, Senior AI and Data Engineer, [Databricks Certified Data Engineer
+Professional](https://credentials.databricks.com/a89a9c2b-e152-4672-9576-d176e17a6712).
 
 ## License
 
