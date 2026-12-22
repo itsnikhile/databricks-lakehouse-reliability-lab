@@ -1,0 +1,253 @@
+{
+  "dataset": "nikhil_lab synthetic retail orders, local proof seed 20261221",
+  "evidence_level": "Expected answers are from the local Python proof engine. Recompute them from Databricks gold and silver tables after the workspace run before scoring Genie.",
+  "scoring_rubric": {
+    "exact_match": "1.0 when the value matches expected_answer within 0.01 for money and percentages, exact for counts and labels.",
+    "partial_credit": "0.5 when Genie uses the right tables and filters but makes a rounding, date window, or status definition mistake that is easy to identify.",
+    "zero": "0 when Genie uses the wrong table, invents a metric definition, ignores delivered status for recognized revenue, or returns no verifiable SQL.",
+    "required_evidence": "Save the Genie question, generated SQL, answer, expected answer, score, and failure note for every question.",
+    "pass_bar_for_showcase": "Report the real score. Do not publish a pass claim unless at least 25 questions were run in Databricks and the saved evidence supports the score."
+  },
+  "questions": [
+    {
+      "id": "G01",
+      "question": "How many current orders are in the silver current-state table?",
+      "answer_key": "current_orders",
+      "expected_answer": 12100,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_current",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G02",
+      "question": "How many unique customers have orders?",
+      "answer_key": "unique_customers",
+      "expected_answer": 3381,
+      "expected_sql_logic": "SELECT COUNT(DISTINCT customer_id) FROM nikhil_lab.silver.orders_current",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G03",
+      "question": "How many customers placed more than one order?",
+      "answer_key": "repeat_customers",
+      "expected_answer": 3000,
+      "expected_sql_logic": "SELECT COUNT(*) FROM (SELECT customer_id FROM nikhil_lab.silver.orders_current GROUP BY customer_id HAVING COUNT(*) > 1)",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G04",
+      "question": "What is recognized net revenue from delivered orders?",
+      "answer_key": "recognized_net_revenue",
+      "expected_answer": 4164073.6,
+      "expected_sql_logic": "SELECT ROUND(SUM(net_amount),2) FROM nikhil_lab.silver.orders_current WHERE order_status = 'delivered'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G05",
+      "question": "What is gross revenue across all order statuses?",
+      "answer_key": "gross_revenue_all_statuses",
+      "expected_answer": 9225914.61,
+      "expected_sql_logic": "SELECT ROUND(SUM(gross_amount),2) FROM nikhil_lab.silver.orders_current",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G06",
+      "question": "What is net revenue across all order statuses?",
+      "answer_key": "net_revenue_all_statuses",
+      "expected_answer": 8467543.04,
+      "expected_sql_logic": "SELECT ROUND(SUM(net_amount),2) FROM nikhil_lab.silver.orders_current",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G07",
+      "question": "How many orders are delivered?",
+      "answer_key": "delivered_orders",
+      "expected_answer": 5970,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_current WHERE order_status = 'delivered'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G08",
+      "question": "How many orders are cancelled?",
+      "answer_key": "cancelled_orders",
+      "expected_answer": 619,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_current WHERE order_status = 'cancelled'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G09",
+      "question": "How many orders are refunded?",
+      "answer_key": "refunded_orders",
+      "expected_answer": 652,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_current WHERE order_status = 'refunded'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G10",
+      "question": "What is the refund rate as a percentage of current orders?",
+      "answer_key": "refund_rate_pct",
+      "expected_answer": 5.3884,
+      "expected_sql_logic": "SELECT ROUND(100.0 * SUM(CASE WHEN order_status='refunded' THEN 1 ELSE 0 END) / COUNT(*),4) FROM nikhil_lab.silver.orders_current",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G11",
+      "question": "What is average recognized order value for delivered orders?",
+      "answer_key": "average_recognized_order_value",
+      "expected_answer": 697.5,
+      "expected_sql_logic": "SELECT ROUND(AVG(net_amount),2) FROM nikhil_lab.silver.orders_current WHERE order_status='delivered'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G12",
+      "question": "Which region has the highest recognized net revenue?",
+      "answer_key": "top_region_by_recognized_revenue",
+      "expected_answer": "Central",
+      "expected_sql_logic": "SELECT region FROM nikhil_lab.gold.daily_order_metrics GROUP BY region ORDER BY SUM(recognized_net_revenue) DESC LIMIT 1",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G13",
+      "question": "How much recognized net revenue did the top region produce?",
+      "answer_key": "top_region_recognized_revenue",
+      "expected_answer": 1080756.43,
+      "expected_sql_logic": "SELECT ROUND(MAX(region_revenue),2) FROM (SELECT SUM(recognized_net_revenue) AS region_revenue FROM nikhil_lab.gold.daily_order_metrics GROUP BY region)",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G14",
+      "question": "Which product category has the highest recognized net revenue?",
+      "answer_key": "top_category_by_recognized_revenue",
+      "expected_answer": "home",
+      "expected_sql_logic": "SELECT product_category FROM nikhil_lab.gold.daily_order_metrics GROUP BY product_category ORDER BY SUM(recognized_net_revenue) DESC LIMIT 1",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G15",
+      "question": "How much recognized net revenue did the top category produce?",
+      "answer_key": "top_category_recognized_revenue",
+      "expected_answer": 871780.07,
+      "expected_sql_logic": "SELECT ROUND(MAX(category_revenue),2) FROM (SELECT SUM(recognized_net_revenue) AS category_revenue FROM nikhil_lab.gold.daily_order_metrics GROUP BY product_category)",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G16",
+      "question": "Which order date had the highest recognized net revenue?",
+      "answer_key": "best_recognized_revenue_date",
+      "expected_answer": "2026-10-14",
+      "expected_sql_logic": "SELECT order_date FROM nikhil_lab.gold.daily_order_metrics GROUP BY order_date ORDER BY SUM(recognized_net_revenue) DESC LIMIT 1",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G17",
+      "question": "How much recognized net revenue was produced on the best date?",
+      "answer_key": "best_recognized_revenue_amount",
+      "expected_answer": 70157.77,
+      "expected_sql_logic": "SELECT ROUND(MAX(day_revenue),2) FROM (SELECT SUM(recognized_net_revenue) AS day_revenue FROM nikhil_lab.gold.daily_order_metrics GROUP BY order_date)",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G18",
+      "question": "What is recognized net revenue in the last 30 order days in the dataset?",
+      "answer_key": "recognized_revenue_last_30_order_days",
+      "expected_answer": 1446664.41,
+      "expected_sql_logic": "SELECT ROUND(SUM(net_amount),2) FROM nikhil_lab.silver.orders_current WHERE order_status='delivered' AND CAST(order_ts AS DATE) >= DATE_ADD((SELECT MAX(CAST(order_ts AS DATE)) FROM nikhil_lab.silver.orders_current), -29)",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G19",
+      "question": "How many delivered orders fall in the last 30 order days?",
+      "answer_key": "delivered_orders_last_30_order_days",
+      "expected_answer": 2082,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_current WHERE order_status='delivered' AND CAST(order_ts AS DATE) >= DATE_ADD((SELECT MAX(CAST(order_ts AS DATE)) FROM nikhil_lab.silver.orders_current), -29)",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G20",
+      "question": "How many rows are in the gold daily metrics table?",
+      "answer_key": "gold_daily_rows",
+      "expected_answer": 4807,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.gold.daily_order_metrics",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G21",
+      "question": "How many bronze rows were quarantined?",
+      "answer_key": "quarantined_rows",
+      "expected_answer": 490,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_quarantine",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G22",
+      "question": "How many duplicate bronze rows were removed before silver load?",
+      "answer_key": "duplicate_bronze_rows_removed",
+      "expected_answer": 300,
+      "expected_sql_logic": "Compare valid bronze order rows with deduped silver initial load rows in the run checks.",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G23",
+      "question": "How many stale or duplicate updates were rejected by the MERGE guardrail?",
+      "answer_key": "stale_or_duplicate_updates_rejected",
+      "expected_answer": 346,
+      "expected_sql_logic": "Read the printed MERGE check output from notebook 02 and compare it with the local proof result.",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G24",
+      "question": "How many SCD Type 2 history rows exist?",
+      "answer_key": "scd2_history_rows",
+      "expected_answer": 13454,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_history_scd2",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G25",
+      "question": "How many SCD Type 2 rows are marked current?",
+      "answer_key": "scd2_current_rows",
+      "expected_answer": 12100,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_history_scd2 WHERE is_current",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G26",
+      "question": "What is recognized net revenue in the East region?",
+      "answer_key": "recognized_revenue_east",
+      "expected_answer": 1026652.07,
+      "expected_sql_logic": "SELECT ROUND(SUM(recognized_net_revenue),2) FROM nikhil_lab.gold.daily_order_metrics WHERE region='East'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G27",
+      "question": "What is recognized net revenue in the West region?",
+      "answer_key": "recognized_revenue_west",
+      "expected_answer": 1021684.15,
+      "expected_sql_logic": "SELECT ROUND(SUM(recognized_net_revenue),2) FROM nikhil_lab.gold.daily_order_metrics WHERE region='West'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G28",
+      "question": "How many current orders came through the web channel?",
+      "answer_key": "orders_web",
+      "expected_answer": 4060,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_current WHERE channel='web'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G29",
+      "question": "How many current orders came through the mobile channel?",
+      "answer_key": "orders_mobile",
+      "expected_answer": 4130,
+      "expected_sql_logic": "SELECT COUNT(*) FROM nikhil_lab.silver.orders_current WHERE channel='mobile'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    },
+    {
+      "id": "G30",
+      "question": "What is recognized net revenue for electronics?",
+      "answer_key": "recognized_revenue_electronics",
+      "expected_answer": 829569.68,
+      "expected_sql_logic": "SELECT ROUND(SUM(recognized_net_revenue),2) FROM nikhil_lab.gold.daily_order_metrics WHERE product_category='electronics'",
+      "metric_definition": "Recognized revenue means delivered orders only unless the question says all statuses."
+    }
+  ]
+}

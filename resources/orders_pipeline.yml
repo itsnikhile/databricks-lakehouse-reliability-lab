@@ -1,0 +1,24 @@
+# Lakeflow Declarative Pipeline definition.
+# Status: not deployed or run yet. Confirm serverless pipeline availability and
+# target schema behavior in the Free Edition workspace before deploy.
+
+resources:
+  pipelines:
+    orders_reliability_pipeline:
+      name: orders-reliability-pipeline-${var.environment}
+      catalog: ${var.catalog}
+      schema: silver
+      serverless: true
+      continuous: false
+      development: true
+      channel: CURRENT
+      edition: CORE
+      libraries:
+        - file:
+            path: ../pipelines/orders_pipeline.py
+      configuration:
+        catalog: ${var.catalog}
+        quality_policy: quarantine-bad-rows-with-reasons
+      tags:
+        project: databricks-lakehouse-reliability-lab
+        evidence: synthetic-data-only

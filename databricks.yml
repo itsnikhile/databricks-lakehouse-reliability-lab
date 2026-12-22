@@ -1,0 +1,27 @@
+# Declarative Automation Bundle for the Databricks Lakehouse Reliability Lab.
+# Status: YAML validated locally only. Bundle validate and deploy are not run yet.
+# Before deploy, set the workspace host through a Databricks CLI profile and run:
+#   databricks bundle validate -t dev
+#   databricks bundle deploy -t dev
+
+bundle:
+  name: databricks-lakehouse-reliability-lab
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for the lab.
+    default: nikhil_lab
+  environment:
+    description: Deployment environment label.
+    default: dev
+
+targets:
+  dev:
+    default: true
+    mode: development
+    variables:
+      catalog: nikhil_lab
+      environment: dev

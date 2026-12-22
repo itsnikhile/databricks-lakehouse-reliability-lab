@@ -1,0 +1,113 @@
+{
+  "evidence_level": "Databricks Free Edition workspace run, serverless compute, synthetic data only",
+  "run_date": "2026-12-21",
+  "catalog": "nikhil_lab",
+  "notebooks": [
+    "00_setup_synthetic_bronze",
+    "01_silver_quality_quarantine",
+    "02_delta_merge_scd2",
+    "03_gold_metrics_liquid_clustering",
+    "04_genie_eval_dashboard_queries"
+  ],
+  "bronze": {
+    "orders_raw": 12790,
+    "order_updates_raw": 1800,
+    "defects": {
+      "missing_order_id": 40,
+      "missing_customer_id": 180,
+      "non_positive_quantity": 120,
+      "invalid_region": 90,
+      "discount_out_of_range": 60
+    }
+  },
+  "silver": {
+    "bronze_orders": 12790,
+    "valid_orders_before_dedupe": 12300,
+    "orders_valid_deduped": 12000,
+    "orders_quarantine": 490,
+    "order_updates_valid": 1800,
+    "duplicates_removed": 300,
+    "accepted_order_updates": 1470,
+    "stale_or_duplicate_updates_rejected_derived": 330,
+    "orders_current": 12100,
+    "orders_history_scd2": 13470,
+    "scd2_current_rows": 12100,
+    "duplicate_current_order_ids": 0,
+    "scd2_interval_overlaps": 0,
+    "replay_updates_that_would_be_rejected": 1800
+  },
+  "status_summary": {
+    "cancelled": {
+      "orders": 1844,
+      "net_revenue": 1281111.37
+    },
+    "delivered": {
+      "orders": 4703,
+      "net_revenue": 3250865.1
+    },
+    "placed": {
+      "orders": 1879,
+      "net_revenue": 1290933.62
+    },
+    "refunded": {
+      "orders": 1955,
+      "net_revenue": 1289968.41
+    },
+    "shipped": {
+      "orders": 1719,
+      "net_revenue": 1186109.76
+    }
+  },
+  "gold": {
+    "daily_order_metrics_rows": 4834,
+    "silver_recognized_net_revenue": 3250865.1,
+    "gold_recognized_net_revenue": 3250865.1,
+    "reconciliation_diff": 0,
+    "clustering_columns": [
+      "order_date",
+      "region"
+    ],
+    "partition_columns": [],
+    "recognized_revenue_by_region": {
+      "East": 834713.62,
+      "South": 829088.14,
+      "West": 796995.72,
+      "Central": 790067.62
+    }
+  },
+  "benchmark_one_run_ms": {
+    "region_date_filter": 1835.24,
+    "category_rollup": 477.3,
+    "channel_refund_rate": 452.95
+  },
+  "catalog_objects": {
+    "bronze": [
+      "order_updates_raw",
+      "orders_raw"
+    ],
+    "silver": [
+      "accepted_order_updates",
+      "latest_accepted_order_updates (view)",
+      "order_updates_valid",
+      "orders_current",
+      "orders_history_scd2",
+      "orders_quarantine",
+      "orders_valid_deduped"
+    ],
+    "gold": [
+      "daily_order_metrics",
+      "genie_eval_results",
+      "vw_daily_recognized_revenue (view)",
+      "vw_order_status_summary (view)",
+      "vw_recognized_revenue_by_region (view)"
+    ]
+  },
+  "not_run": [
+    "Genie Agent scoring",
+    "dashboard creation",
+    "Lakeflow Job deploy",
+    "Lakeflow pipeline deploy",
+    "governance SQL",
+    "bundle validate and deploy"
+  ]
+}

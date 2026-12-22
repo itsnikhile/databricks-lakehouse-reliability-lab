@@ -1,0 +1,329 @@
+{
+  "evidence_level": "local simulation only, Databricks workspace run pending",
+  "genie_expected_answers": {
+    "average_recognized_order_value": 697.5,
+    "best_recognized_revenue_amount": 70157.77,
+    "best_recognized_revenue_date": "2026-10-14",
+    "cancelled_orders": 619,
+    "current_orders": 12100,
+    "delivered_orders": 5970,
+    "delivered_orders_last_30_order_days": 2082,
+    "duplicate_bronze_rows_removed": 300,
+    "gold_daily_rows": 4807,
+    "gross_revenue_all_statuses": 9225914.61,
+    "net_revenue_all_statuses": 8467543.04,
+    "orders_mobile": 4130,
+    "orders_store": 3910,
+    "orders_web": 4060,
+    "quarantined_rows": 490,
+    "recognized_net_revenue": 4164073.6,
+    "recognized_revenue_beauty": 814188.9,
+    "recognized_revenue_central": 1080756.43,
+    "recognized_revenue_east": 1026652.07,
+    "recognized_revenue_electronics": 829569.68,
+    "recognized_revenue_fitness": 790365.85,
+    "recognized_revenue_grocery": 858169.1,
+    "recognized_revenue_home": 871780.07,
+    "recognized_revenue_last_30_order_days": 1446664.41,
+    "recognized_revenue_south": 1034980.95,
+    "recognized_revenue_west": 1021684.15,
+    "refund_rate_pct": 5.3884,
+    "refunded_orders": 652,
+    "repeat_customers": 3000,
+    "scd2_current_rows": 12100,
+    "scd2_history_rows": 13454,
+    "stale_or_duplicate_updates_rejected": 346,
+    "top_category_by_recognized_revenue": "home",
+    "top_category_recognized_revenue": 871780.07,
+    "top_region_by_recognized_revenue": "Central",
+    "top_region_recognized_revenue": 1080756.43,
+    "unique_customers": 3381
+  },
+  "gold_daily_preview": [
+    {
+      "cancelled_orders": 0,
+      "channel": "mobile",
+      "delivered_orders": 2,
+      "gross_revenue": 3276.37,
+      "net_revenue": 3060.4,
+      "order_date": "2026-09-01",
+      "orders": 3,
+      "product_category": "beauty",
+      "recognized_net_revenue": 1264.23,
+      "refunded_orders": 0,
+      "region": "Central"
+    },
+    {
+      "cancelled_orders": 0,
+      "channel": "mobile",
+      "delivered_orders": 0,
+      "gross_revenue": 996.81,
+      "net_revenue": 965.34,
+      "order_date": "2026-09-01",
+      "orders": 2,
+      "product_category": "electronics",
+      "recognized_net_revenue": 0.0,
+      "refunded_orders": 0,
+      "region": "Central"
+    },
+    {
+      "cancelled_orders": 0,
+      "channel": "mobile",
+      "delivered_orders": 1,
+      "gross_revenue": 317.29,
+      "net_revenue": 253.83,
+      "order_date": "2026-09-01",
+      "orders": 1,
+      "product_category": "fitness",
+      "recognized_net_revenue": 253.83,
+      "refunded_orders": 0,
+      "region": "Central"
+    },
+    {
+      "cancelled_orders": 0,
+      "channel": "mobile",
+      "delivered_orders": 0,
+      "gross_revenue": 729.16,
+      "net_revenue": 619.78,
+      "order_date": "2026-09-01",
+      "orders": 2,
+      "product_category": "grocery",
+      "recognized_net_revenue": 0.0,
+      "refunded_orders": 0,
+      "region": "Central"
+    },
+    {
+      "cancelled_orders": 1,
+      "channel": "mobile",
+      "delivered_orders": 0,
+      "gross_revenue": 1227.51,
+      "net_revenue": 1206.24,
+      "order_date": "2026-09-01",
+      "orders": 2,
+      "product_category": "home",
+      "recognized_net_revenue": 0.0,
+      "refunded_orders": 0,
+      "region": "Central"
+    },
+    {
+      "cancelled_orders": 0,
+      "channel": "store",
+      "delivered_orders": 1,
+      "gross_revenue": 2343.84,
+      "net_revenue": 2025.31,
+      "order_date": "2026-09-01",
+      "orders": 3,
+      "product_category": "beauty",
+      "recognized_net_revenue": 1123.91,
+      "refunded_orders": 0,
+      "region": "Central"
+    },
+    {
+      "cancelled_orders": 0,
+      "channel": "store",
+      "delivered_orders": 2,
+      "gross_revenue": 1508.03,
+      "net_revenue": 1449.07,
+      "order_date": "2026-09-01",
+      "orders": 4,
+      "product_category": "electronics",
+      "recognized_net_revenue": 1094.94,
+      "refunded_orders": 0,
+      "region": "Central"
+    },
+    {
+      "cancelled_orders": 0,
+      "channel": "store",
+      "delivered_orders": 0,
+      "gross_revenue": 1240.02,
+      "net_revenue": 1116.02,
+      "order_date": "2026-09-01",
+      "orders": 1,
+      "product_category": "fitness",
+      "recognized_net_revenue": 0.0,
+      "refunded_orders": 1,
+      "region": "Central"
+    },
+    {
+      "cancelled_orders": 0,
+      "channel": "store",
+      "delivered_orders": 1,
+      "gross_revenue": 488.38,
+      "net_revenue": 488.38,
+      "order_date": "2026-09-01",
+      "orders": 2,
+      "product_category": "home",
+      "recognized_net_revenue": 187.6,
+      "refunded_orders": 0,
+      "region": "Central"
+    },
+    {
+      "cancelled_orders": 0,
+      "channel": "web",
+      "delivered_orders": 2,
+      "gross_revenue": 1583.26,
+      "net_revenue": 1449.28,
+      "order_date": "2026-09-01",
+      "orders": 4,
+      "product_category": "beauty",
+      "recognized_net_revenue": 590.52,
+      "refunded_orders": 0,
+      "region": "Central"
+    }
+  ],
+  "metrics": {
+    "bronze_order_rows": 12790,
+    "bronze_update_rows": 1800,
+    "checks": {
+      "all_designed_bad_rows_quarantined": true,
+      "net_revenue_reconciles": true,
+      "no_scd2_interval_overlaps": true,
+      "one_current_history_row_per_order": true,
+      "recognized_revenue_reconciles": true
+    },
+    "current_orders": 12100,
+    "databricks_workspace_run": "not_run_yet",
+    "design": {
+      "base_orders": 12000,
+      "duplicate_update_events": 80,
+      "exact_duplicate_rows": 300,
+      "invalid_discount_rows": 60,
+      "invalid_region_rows": 90,
+      "missing_order_id_rows": 40,
+      "negative_quantity_rows": 120,
+      "new_order_update_events": 100,
+      "null_customer_rows": 180,
+      "stale_update_events": 250,
+      "update_events": 1800
+    },
+    "duplicate_bronze_rows_removed": 300,
+    "genie_expected_answer_count": 37,
+    "gold_daily_rows": 4807,
+    "gold_net_revenue_all_statuses": 8467543.04,
+    "gold_recognized_net_revenue": 4164073.6,
+    "net_revenue_reconciliation_diff": 0.0,
+    "quarantine_reason_counts": {
+      "discount_out_of_range": 60,
+      "invalid_region": 90,
+      "missing_customer_id": 180,
+      "missing_order_id": 40,
+      "non_positive_quantity": 120
+    },
+    "quarantined_rows": 490,
+    "recognized_revenue_reconciliation_diff": 0.0,
+    "replay_updates_that_would_be_rejected": 1800,
+    "run_type": "local_python_simulation",
+    "scd2_current_rows": 12100,
+    "scd2_history_rows": 13454,
+    "scd2_interval_overlaps": 0,
+    "seed": 20261221,
+    "silver_initial_inserted": 12000,
+    "silver_net_revenue_all_statuses": 8467543.04,
+    "silver_recognized_net_revenue": 4164073.6,
+    "stale_or_duplicate_updates_rejected": 346,
+    "status_counts": {
+      "cancelled": 619,
+      "delivered": 5970,
+      "placed": 2005,
+      "refunded": 652,
+      "shipped": 2854
+    },
+    "updates_applied": 1354,
+    "updates_inserted": 100,
+    "valid_bronze_order_rows": 12300,
+    "valid_update_rows": 1800
+  },
+  "project": "databricks-lakehouse-reliability-lab",
+  "quarantine_preview": [
+    {
+      "event_seq": 23,
+      "order_id": "ORD-012252",
+      "reasons": [
+        "non_positive_quantity"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    },
+    {
+      "event_seq": 38,
+      "order_id": "ORD-012106",
+      "reasons": [
+        "missing_customer_id"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    },
+    {
+      "event_seq": 51,
+      "order_id": "ORD-012212",
+      "reasons": [
+        "non_positive_quantity"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    },
+    {
+      "event_seq": 64,
+      "order_id": "ORD-012192",
+      "reasons": [
+        "non_positive_quantity"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    },
+    {
+      "event_seq": 105,
+      "order_id": "ORD-012055",
+      "reasons": [
+        "missing_customer_id"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    },
+    {
+      "event_seq": 151,
+      "order_id": "ORD-012324",
+      "reasons": [
+        "invalid_region"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    },
+    {
+      "event_seq": 158,
+      "order_id": "ORD-012174",
+      "reasons": [
+        "missing_customer_id"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    },
+    {
+      "event_seq": 224,
+      "order_id": "ORD-012074",
+      "reasons": [
+        "missing_customer_id"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    },
+    {
+      "event_seq": 226,
+      "order_id": "ORD-012408",
+      "reasons": [
+        "discount_out_of_range"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    },
+    {
+      "event_seq": 275,
+      "order_id": "ORD-012386",
+      "reasons": [
+        "invalid_region"
+      ],
+      "source_file": "orders_2026_09_01_to_2026_11_29.json",
+      "source_layer": "bronze_orders"
+    }
+  ]
+}

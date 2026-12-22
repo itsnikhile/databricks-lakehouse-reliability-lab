@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Databricks Lakehouse Reliability Lab architecture</title>
+  <desc id="desc">Synthetic retail order CDC data flows through bronze, silver quarantine and SCD Type 2, gold metrics, Genie evaluation, dashboard queries, and bundle deployment.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3621"/>
+      <stop offset="1" stop-color="#ff8a5c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f97316"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="8" fill="url(#accent)"/>
+  <text x="64" y="72" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700" fill="#f8fafc">Databricks Lakehouse Reliability Lab</text>
+  <text x="64" y="108" font-family="Inter, Arial, sans-serif" font-size="19" fill="#cbd5e1">Retail order CDC pipeline with measured reliability checks, not feature claims.</text>
+  <text x="64" y="140" font-family="Inter, Arial, sans-serif" font-size="16" fill="#94a3b8">Unity Catalog: nikhil_lab.bronze, nikhil_lab.silver, nikhil_lab.gold</text>
+
+  <g font-family="Inter, Arial, sans-serif" filter="url(#shadow)">
+    <rect x="64" y="210" width="210" height="150" rx="18" fill="#1e293b" stroke="#334155"/>
+    <text x="88" y="250" font-size="15" font-weight="700" fill="#fdba74">BRONZE</text>
+    <text x="88" y="284" font-size="22" font-weight="700" fill="#f8fafc">Messy CDC in</text>
+    <text x="88" y="314" font-size="15" fill="#cbd5e1">Duplicates, bad rows,</text>
+    <text x="88" y="336" font-size="15" fill="#cbd5e1">stale updates, refunds</text>
+
+    <rect x="344" y="210" width="230" height="150" rx="18" fill="#1e293b" stroke="#334155"/>
+    <text x="368" y="250" font-size="15" font-weight="700" fill="#fdba74">SILVER</text>
+    <text x="368" y="284" font-size="22" font-weight="700" fill="#f8fafc">Quality gate</text>
+    <text x="368" y="314" font-size="15" fill="#cbd5e1">Validate, quarantine,</text>
+    <text x="368" y="336" font-size="15" fill="#cbd5e1">dedupe with reasons</text>
+
+    <rect x="644" y="210" width="250" height="150" rx="18" fill="#1e293b" stroke="#334155"/>
+    <text x="668" y="250" font-size="15" font-weight="700" fill="#fdba74">SILVER STATE</text>
+    <text x="668" y="284" font-size="22" font-weight="700" fill="#f8fafc">MERGE + SCD2</text>
+    <text x="668" y="314" font-size="15" fill="#cbd5e1">Stale guardrail, current</text>
+    <text x="668" y="336" font-size="15" fill="#cbd5e1">state, full history</text>
+
+    <rect x="964" y="210" width="252" height="150" rx="18" fill="#1e293b" stroke="#334155"/>
+    <text x="988" y="250" font-size="15" font-weight="700" fill="#fdba74">GOLD</text>
+    <text x="988" y="284" font-size="22" font-weight="700" fill="#f8fafc">Trusted metrics</text>
+    <text x="988" y="314" font-size="15" fill="#cbd5e1">Daily revenue, refunds,</text>
+    <text x="988" y="336" font-size="15" fill="#cbd5e1">region, channel, category</text>
+  </g>
+
+  <g stroke="#f97316" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M274 285 H334"/>
+    <path d="M574 285 H634"/>
+    <path d="M894 285 H954"/>
+  </g>
+
+  <g font-family="Inter, Arial, sans-serif" filter="url(#shadow)">
+    <rect x="344" y="440" width="230" height="118" rx="18" fill="#172554" stroke="#1d4ed8"/>
+    <text x="368" y="480" font-size="15" font-weight="700" fill="#93c5fd">QUARANTINE</text>
+    <text x="368" y="510" font-size="16" fill="#dbeafe">Bad rows kept with</text>
+    <text x="368" y="532" font-size="16" fill="#dbeafe">reason codes</text>
+
+    <rect x="644" y="440" width="250" height="118" rx="18" fill="#172554" stroke="#1d4ed8"/>
+    <text x="668" y="480" font-size="15" font-weight="700" fill="#93c5fd">RECONCILIATION</text>
+    <text x="668" y="510" font-size="16" fill="#dbeafe">Silver totals must equal</text>
+    <text x="668" y="532" font-size="16" fill="#dbeafe">gold totals, diff shown</text>
+
+    <rect x="964" y="440" width="252" height="118" rx="18" fill="#172554" stroke="#1d4ed8"/>
+    <text x="988" y="480" font-size="15" font-weight="700" fill="#93c5fd">CONSUMERS</text>
+    <text x="988" y="510" font-size="16" fill="#dbeafe">Genie eval, dashboard</text>
+    <text x="988" y="532" font-size="16" fill="#dbeafe">queries, bundle deploy</text>
+  </g>
+
+  <g stroke="#60a5fa" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M459 360 V430"/>
+    <path d="M769 360 V430"/>
+    <path d="M1090 360 V430"/>
+  </g>
+
+  <rect x="64" y="610" width="1152" height="58" rx="14" fill="#0f172a" stroke="#334155"/>
+  <text x="88" y="646" font-family="Inter, Arial, sans-serif" font-size="16" fill="#e2e8f0">Local proof first. Databricks workspace run second. LinkedIn only after screenshots and numbers match.</text>
+</svg>
