@@ -16,3 +16,9 @@ it for fresh setups.
 - First update failed because the library path pointed at a .py file that did
   not exist in the workspace. Fixed to the imported notebook path, reran,
   completed. Serverless pipelines require Advanced edition.
+
+## Row counts, queried Dec 21, 2026
+
+- pipeline.orders_quarantine: 490
+- pipeline.orders_valid_deduped: 12,000
+- pipeline.daily_order_metrics: 4,834, same as gold daily rows

@@ -1,7 +1,7 @@
 # Lakeflow Job definition for the reliability lab.
 # Design notes:
 # - Tasks are ordered so a failure stops downstream gold and Genie work.
-# - Retries are limited. A retry must be safe because MERGE is idempotent.
+# - Retries are limited. Equal timestamps are rejected, so a replayed batch changes nothing.
 # - Backfill means rerunning notebooks 00 to 03 with the same synthetic seed,
 #   then comparing printed checks with results/results.json.
 # - Repair run should restart from the failed task only after the cause is fixed.

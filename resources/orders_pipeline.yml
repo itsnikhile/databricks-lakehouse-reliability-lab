@@ -1,6 +1,6 @@
 # Lakeflow Declarative Pipeline definition.
-# Status: not deployed or run yet. Confirm serverless pipeline availability and
-# target schema behavior in the Free Edition workspace before deploy.
+# Status: created via the Pipelines API and run on Dec 21, 2026. Bundle deploy not yet run.
+# Outputs target nikhil_lab.pipeline, separate from notebook-owned tables.
 
 resources:
   pipelines:
