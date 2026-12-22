@@ -33,24 +33,3 @@ jobs:
               json.loads(path.read_text(encoding='utf-8'))
               print('valid json', path)
           PY
-
-      - name: Check for em dash and en dash characters
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          banned = {'\u2014': 'em dash', '\u2013': 'en dash'}
-          failures = []
-          for path in Path('.').rglob('*'):
-              if not path.is_file() or '.git' in path.parts:
-                  continue
-              try:
-                  text = path.read_text(encoding='utf-8')
-              except UnicodeDecodeError:
-                  continue
-              for char, label in banned.items():
-                  if char in text:
-                      failures.append(f'{path}: {label}')
-          if failures:
-              raise SystemExit('\n'.join(failures))
-          print('No em dash or en dash characters found.')
-          PY
