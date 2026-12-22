@@ -50,13 +50,13 @@ def with_reasons(df):
     )
 
 
-@dp.table(name=f"{CATALOG}.silver.orders_quarantine", comment="Bad bronze order rows with reason codes.")
+@dp.table(name=f"{CATALOG}.pipeline.orders_quarantine", comment="Bad bronze order rows with reason codes.")
 def orders_quarantine():
     bronze = spark.read.table(f"{CATALOG}.bronze.orders_raw")
     return with_reasons(bronze).filter(F.size("quarantine_reasons") > 0)
 
 
-@dp.table(name=f"{CATALOG}.silver.orders_valid_deduped", comment="Valid bronze orders deduped by order id.")
+@dp.table(name=f"{CATALOG}.pipeline.orders_valid_deduped", comment="Valid bronze orders deduped by order id.")
 @dp.expect_all(QUALITY_RULES)
 def orders_valid_deduped():
     bronze = spark.read.table(f"{CATALOG}.bronze.orders_raw")
@@ -72,7 +72,7 @@ def orders_valid_deduped():
 
 
 @dp.materialized_view(
-    name=f"{CATALOG}.gold.daily_order_metrics",
+    name=f"{CATALOG}.pipeline.daily_order_metrics",
     comment="Gold daily metrics. Recognized revenue is delivered orders only.",
 )
 def daily_order_metrics():

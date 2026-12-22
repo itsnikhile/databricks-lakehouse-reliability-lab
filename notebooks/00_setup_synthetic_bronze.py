@@ -21,6 +21,7 @@ BASE_ORDERS = 12000
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.bronze")
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.silver")
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.gold")
+spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.pipeline")
 
 # COMMAND ----------
 

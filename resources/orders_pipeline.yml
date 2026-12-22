@@ -7,10 +7,9 @@ resources:
     orders_reliability_pipeline:
       name: orders-reliability-pipeline-${var.environment}
       catalog: ${var.catalog}
-      schema: silver
+      schema: pipeline
       serverless: true
       continuous: false
-      development: true
       channel: CURRENT
       edition: CORE
       libraries:

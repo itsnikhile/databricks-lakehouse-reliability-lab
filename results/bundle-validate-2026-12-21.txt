@@ -1,0 +1,8 @@
+databricks bundle validate -t dev
+Result on Dec 21, 2026: did not pass. The CLI authenticated with a local
+profile (host and username removed). Validation timed out repeatedly on
+GET /api/2.0/workspace/get-status for the bundle files path, request timed
+out after 1m30s of inactivity, retries included.
+databricks current-user me returned successfully in 0.7s, so login and
+connection were fine. The workspace files API was the blocker.
+One YAML warning was fixed: deprecated pipeline development property removed.

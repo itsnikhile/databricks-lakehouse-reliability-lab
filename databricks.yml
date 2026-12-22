@@ -8,7 +8,7 @@ bundle:
   name: databricks-lakehouse-reliability-lab
 
 include:
-  - resources/*.yml
+  - resources/lakehouse_job.yml
 
 variables:
   catalog:

@@ -24,8 +24,12 @@ Static architecture image: `docs/assets/architecture-v3.png`. Source diagram: `d
   as local and kept in `results/results.json`.
 - Dashboard and Genie: AI/BI dashboard published Dec 21, 2026. Genie scored
   23.5 of 30, evidence in `results/genie-dashboard-2026-12-21.md`.
-- Not run yet: Lakeflow Job deploy, Lakeflow pipeline deploy, governance SQL,
-  and bundle validate or deploy.
+- Lakeflow Job: created directly through the Jobs API and run once on
+  Dec 21, 2026, all 5 tasks SUCCESS. Evidence in
+  `results/job-run-2026-12-21.md`.
+- Not run yet: Lakeflow pipeline deploy, governance SQL, and bundle validate
+  or deploy. Bundle validate timed out on the workspace files API, output in
+  `results/bundle-validate-2026-12-21.txt`.
 - LinkedIn: no post yet. Posts come after this repo is public and verified.
 
 ## What the Databricks run measured

@@ -103,9 +103,15 @@
     ]
   },
   "not_run": [
-    "Lakeflow Job deploy",
     "Lakeflow pipeline deploy",
     "governance SQL",
     "bundle validate and deploy"
-  ]
+  ],
+  "job_run": {
+    "job_name": "lakehouse-reliability-lab-dev",
+    "job_id": 55533216788159,
+    "run_id": 225885382070929,
+    "result": "SUCCESS",
+    "tasks_success": 5
+  }
 }
