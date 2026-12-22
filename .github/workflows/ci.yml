@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  local-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run local proof engine
+        run: python scripts/run_local_proof.py --results-dir results
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate JSON files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path('.').rglob('*.json'):
+              if '.git' in path.parts:
+                  continue
+              json.loads(path.read_text(encoding='utf-8'))
+              print('valid json', path)
+          PY
+
+      - name: Check for em dash and en dash characters
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          banned = {'\u2014': 'em dash', '\u2013': 'en dash'}
+          failures = []
+          for path in Path('.').rglob('*'):
+              if not path.is_file() or '.git' in path.parts:
+                  continue
+              try:
+                  text = path.read_text(encoding='utf-8')
+              except UnicodeDecodeError:
+                  continue
+              for char, label in banned.items():
+                  if char in text:
+                      failures.append(f'{path}: {label}')
+          if failures:
+              raise SystemExit('\n'.join(failures))
+          print('No em dash or en dash characters found.')
+          PY
