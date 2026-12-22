@@ -19,9 +19,9 @@ for fr in range(48):
     card(d,(55,325,785,700),TEAL); txt(d,420,365,'Recognized Revenue by Region',25,True)
     regions=[('East',838684.77,TEAL),('South',824712.35,GREEN),('West',796360.78,GOLD),('Central',791107.20,PUR)]
     for i,(name,val,c) in enumerate(regions):
-        y=425+i*62; txt(d,145,y,name,20,True,INK); d.rounded_rectangle((230,y-18,700,y+18),radius=18,fill=(30,41,59))
-        w=int(470*(val/838684.77)*p); d.rounded_rectangle((230,y-18,230+w,y+18),radius=18,fill=c)
-        txt(d,650,y,f'{val:,.0f}',17,True,(7,17,34))
+        y=425+i*62; txt(d,145,y,name,20,True,INK); d.rounded_rectangle((230,y-18,610,y+18),radius=18,fill=(30,41,59))
+        w=int(380*(val/838684.77)*p); d.rounded_rectangle((230,y-18,230+w,y+18),radius=18,fill=c)
+        txt(d,625,y,f'{val:,.0f}',17,True,c,anchor='lm')
     txt(d,420,665,'Total recognized revenue 3,250,865.10',20,True,GREEN)
     # status donut-ish bars
     card(d,(815,325,1545,700),GOLD); txt(d,1180,365,'Current Orders by Status',25,True)
