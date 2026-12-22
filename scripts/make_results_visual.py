@@ -17,7 +17,7 @@ for fr in range(48):
         x=35+i*258; card(d,(x,140,x+238,285),c); txt(d,x+119,195,v,36,True,c); txt(d,x+119,245,l,17,False,MUT)
     # region bars
     card(d,(55,325,785,700),TEAL); txt(d,420,365,'Recognized Revenue by Region',25,True)
-    regions=[('East',838684.77,TEAL),('South',825252.08,GREEN),('West',796360.78,GOLD),('Central',790067.62,PUR)]
+    regions=[('East',838684.77,TEAL),('South',824712.35,GREEN),('West',796360.78,GOLD),('Central',791107.20,PUR)]
     for i,(name,val,c) in enumerate(regions):
         y=425+i*62; txt(d,145,y,name,20,True,INK); d.rounded_rectangle((230,y-18,700,y+18),radius=18,fill=(30,41,59))
         w=int(470*(val/838684.77)*p); d.rounded_rectangle((230,y-18,230+w,y+18),radius=18,fill=c)
@@ -25,7 +25,7 @@ for fr in range(48):
     txt(d,420,665,'Total recognized revenue 3,250,865.10',20,True,GREEN)
     # status donut-ish bars
     card(d,(815,325,1545,700),GOLD); txt(d,1180,365,'Current Orders by Status',25,True)
-    statuses=[('Delivered',4703,GREEN),('Refunded',1964,RED),('Placed',1870,TEAL),('Cancelled',1849,OR),('Shipped',1714,PUR)]
+    statuses=[('Delivered',4703,GREEN),('Refunded',1964,RED),('Placed',1872,TEAL),('Cancelled',1849,OR),('Shipped',1712,PUR)]
     for i,(name,val,c) in enumerate(statuses):
         y=420+i*52; txt(d,950,y,name,19,True); d.rounded_rectangle((1050,y-15,1430,y+15),radius=15,fill=(30,41,59)); w=int(380*(val/4703)*p); d.rounded_rectangle((1050,y-15,1050+w,y+15),radius=15,fill=c); txt(d,1490,y,f'{val:,}',18,True,c)
     # bottom proof strip
