@@ -64,6 +64,8 @@ Free Edition data prove the measurement protocol, not a production speedup.
 
 Deterministic synthetic data, seed `20261221`, Python standard library only.
 
+The local engine generates data with a seeded random generator and the notebooks use hash functions, so row counts match by design but values like revenue differ.
+
 | Check | Local result |
 | --- | ---: |
 | Bronze order rows | 12,790 |
@@ -125,7 +127,7 @@ Synthetic retail order CDC
    Dropping them would make row counts look clean while hiding source defects.
 2. **MERGE has a stale guardrail.** An update wins only when
    `source.updated_at > target.updated_at`. Equal timestamps are rejected, so
-   replaying the same batch is idempotent.
+   a replayed batch changes nothing.
 3. **Current state and history are separate.** `orders_current` answers what
    is true now. `orders_history_scd2` answers what was true at a point in
    time, with one current row per order and zero interval overlaps in both runs.

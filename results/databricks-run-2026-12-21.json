@@ -38,7 +38,7 @@
   },
   "status_summary": {
     "cancelled": {
-      "orders": 1844,
+      "orders": 1849,
       "net_revenue": 1281111.37
     },
     "delivered": {
@@ -46,15 +46,15 @@
       "net_revenue": 3250865.1
     },
     "placed": {
-      "orders": 1879,
+      "orders": 1870,
       "net_revenue": 1290933.62
     },
     "refunded": {
-      "orders": 1955,
+      "orders": 1964,
       "net_revenue": 1289968.41
     },
     "shipped": {
-      "orders": 1719,
+      "orders": 1714,
       "net_revenue": 1186109.76
     }
   },
@@ -69,9 +69,9 @@
     ],
     "partition_columns": [],
     "recognized_revenue_by_region": {
-      "East": 834713.62,
-      "South": 829088.14,
-      "West": 796995.72,
+      "East": 838684.77,
+      "South": 825252.08,
+      "West": 796360.78,
       "Central": 790067.62
     }
   },
@@ -103,8 +103,6 @@
     ]
   },
   "not_run": [
-    "Genie Agent scoring",
-    "dashboard creation",
     "Lakeflow Job deploy",
     "Lakeflow pipeline deploy",
     "governance SQL",

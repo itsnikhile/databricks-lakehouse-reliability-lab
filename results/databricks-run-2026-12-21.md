@@ -36,5 +36,5 @@ production speedup.
 Catalog Explorer verification after the run: bronze 2 tables, silver 7
 objects, gold 5 objects.
 
-Not run yet: Genie Agent scoring, dashboard creation, Lakeflow Job deploy,
+Not run yet: Lakeflow Job deploy,
 Lakeflow pipeline deploy, governance SQL, and bundle validate or deploy.
