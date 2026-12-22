@@ -9,7 +9,7 @@ Datasets: `nikhil_lab.gold.vw_daily_recognized_revenue`, `nikhil_lab.gold.vw_rec
 Charts verified showing data:
 - Daily recognized revenue trend, monthly bars Sep 2026 about 1.1M, Oct about 1.1M, Nov about 1.09M. View covers last 90 days.
 - Recognized revenue by region, East highest about 838K.
-- Order status summary, delivered 4,703, refunded 1,964, cancelled 1,849, placed about 1,870, shipped about 1,714.
+- Order status summary, delivered 4,703, refunded 1,964, cancelled 1,849, placed 1,872, shipped 1,712.
 
 ## Genie Agent
 
@@ -55,7 +55,7 @@ Expected answers were recomputed from Databricks tables before scoring. Local pr
 | G24 | 13,470 | 13,470 | 1 | SCD2 history |
 | G25 | 12,100 | 12,100 | 1 | SCD2 current |
 | G26 | 838,684.77 | 838,685 | 0.5 | East, rounded |
-| G27 | 796,360.37 | 796,360 | 0.5 | West, rounded |
+| G27 | 796,360.78 | 796,360 | 0.5 | West, rounded |
 | G28 | 4,052 | 4,052 | 1 | Web orders |
 | G29 | 4,035 | 4,035 | 1 | Mobile orders |
 | G30 | 648,651.45 | 648,651 | 0.5 | Electronics, rounded |
@@ -66,4 +66,4 @@ G22 and G23 failed because Genie did not have bronze, deduped, or accepted updat
 
 ## Count note
 
-Rechecked in SQL after scoring. Table and view match exactly: cancelled 1,849, delivered 4,703, placed 1,870, refunded 1,964, shipped 1,714. Region revenue: Central 790,067.62, East 838,684.77, South 825,252.08, West 796,360.78. Earlier notebook summary counts and region split were transcription errors. Total orders 12,100 and recognized revenue 3,250,865.10 were correct.
+Rechecked in SQL after scoring. Table and view match exactly: cancelled 1,849, delivered 4,703, placed 1,872, refunded 1,964, shipped 1,712. Region revenue: Central 791,107.20, East 838,684.77, South 824,712.35, West 796,360.78. Earlier notebook summary counts and region split were transcription errors. Total orders 12,100 and recognized revenue 3,250,865.10 were correct.

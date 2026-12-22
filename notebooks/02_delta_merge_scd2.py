@@ -4,8 +4,8 @@
 # MAGIC
 # MAGIC Status: run in Databricks Free Edition on 2026-12-21.
 # MAGIC The MERGE accepts an update only when source.updated_at is newer than
-# MAGIC target.updated_at. Equal timestamps are rejected, so replaying the same
-# MAGIC update file is idempotent.
+# MAGIC target.updated_at. Equal timestamps are rejected, so a replayed
+# MAGIC batch changes nothing.
 
 # COMMAND ----------
 

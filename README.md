@@ -28,7 +28,6 @@ Static architecture image: `docs/assets/architecture-v3.png`. Source diagram: `d
   and bundle validate or deploy.
 - LinkedIn: no post yet. Posts come after this repo is public and verified.
 
-
 ## What the Databricks run measured
 
 Catalog `nikhil_lab`, synthetic data only, serverless compute.
@@ -257,9 +256,9 @@ Full run order, screenshot list, quota guardrails, and cleanup steps are in
 
 ## Roadmap after workspace proof
 
-2. Connect dedupe and accepted update tables to Genie, rescore G22 and G23.
-3. Validate and deploy the bundle, then screenshot the job graph.
-4. Add a Lakeflow Designer comparison for one transform, canvas versus code.
+1. Connect dedupe and accepted update tables to Genie, rescore G22 and G23.
+2. Validate and deploy the bundle, then screenshot the job graph.
+3. Add a Lakeflow Designer comparison for one transform, canvas versus code.
 
 ## Author
 

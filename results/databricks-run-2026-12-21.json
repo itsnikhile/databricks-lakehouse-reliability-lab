@@ -39,23 +39,23 @@
   "status_summary": {
     "cancelled": {
       "orders": 1849,
-      "net_revenue": 1281111.37
+      "net_revenue": 1279741.76
     },
     "delivered": {
       "orders": 4703,
       "net_revenue": 3250865.1
     },
     "placed": {
-      "orders": 1870,
-      "net_revenue": 1290933.62
+      "orders": 1872,
+      "net_revenue": 1294394.8
     },
     "refunded": {
       "orders": 1964,
-      "net_revenue": 1289968.41
+      "net_revenue": 1314317.05
     },
     "shipped": {
-      "orders": 1714,
-      "net_revenue": 1186109.76
+      "orders": 1712,
+      "net_revenue": 1170003.53
     }
   },
   "gold": {
@@ -70,9 +70,9 @@
     "partition_columns": [],
     "recognized_revenue_by_region": {
       "East": 838684.77,
-      "South": 825252.08,
+      "South": 824712.35,
       "West": 796360.78,
-      "Central": 790067.62
+      "Central": 791107.2
     }
   },
   "benchmark_one_run_ms": {
